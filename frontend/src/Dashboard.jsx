@@ -127,7 +127,7 @@ function Dashboard() {
     return (
         <div style={styles.container}>
             <div style={styles.navbar}>
-                <h2 style={styles.navTitle}>🏥 ApexHealth {user.role === 'ADMIN' ? '<ADMIN>' : ''}</h2>
+                <h2 style={styles.navTitle}>🏥 360 Health Care {user.role === 'ADMIN' ? '<ADMIN>' : ''}</h2>
                 <div style={{display: 'flex', gap: '20px', alignItems: 'center'}}>
                     <span>Welcome, <strong>{user.name}</strong></span>
                     <button onClick={handleLogout} style={styles.logoutBtn}>Logout</button>
@@ -151,7 +151,8 @@ function Dashboard() {
                                         </div>
                                         <div style={{marginTop: '15px'}}>
                                             <div style={{color:'#718096', fontSize:'14px', marginBottom:'5px'}}>Consultation Fee</div>
-                                            <div style={{fontSize:'20px', color:'#2d3748', fontWeight:'800'}}>${doc.consultation_fee}</div>
+                                            {/* CHANGED TO RUPEE HERE */}
+                                            <div style={{fontSize:'20px', color:'#2d3748', fontWeight:'800'}}>₹{doc.consultation_fee}</div>
                                             <button onClick={() => {setSelectedDoctor(doc); setBookingDate('')}} style={styles.bookBtn}>Book Appointment</button>
                                         </div>
                                     </div>
@@ -212,7 +213,8 @@ function Dashboard() {
                                     <thead><tr><th style={styles.th}>Name</th><th style={styles.th}>Spec.</th><th style={styles.th}>Fee</th></tr></thead>
                                     <tbody>
                                         {doctors.map(d => (
-                                            <tr key={d.id}><td style={styles.td}><strong>{d.user.name}</strong></td><td style={styles.td}>{d.specialization}</td><td style={styles.td}>${d.consultation_fee}</td></tr>
+                                            /* CHANGED TO RUPEE HERE */
+                                            <tr key={d.id}><td style={styles.td}><strong>{d.user.name}</strong></td><td style={styles.td}>{d.specialization}</td><td style={styles.td}>₹{d.consultation_fee}</td></tr>
                                         ))}
                                     </tbody>
                                 </table>
@@ -263,7 +265,7 @@ function Dashboard() {
                         
                         <label style={{display:'block', marginBottom:'8px', color:'#4a5568', fontWeight:'700', fontSize:'14px'}}>Select Date & Time</label>
                         
-                        {/* FIX IS HERE: Force white background and dark text */}
+                        {/* FIX: Force white background and dark text */}
                         <input 
                             type="datetime-local" 
                             onChange={e => setBookingDate(e.target.value)} 
@@ -275,7 +277,7 @@ function Dashboard() {
                                 outline:'none', 
                                 boxSizing:'border-box', 
                                 fontSize:'16px', 
-                                color:'#2d3748', // Dark text
+                                color:'#2d3748',
                                 backgroundColor: 'white' // Force white background
                             }} 
                             onFocus={(e) => e.target.style.borderColor = '#667eea'} 
